@@ -1,0 +1,7 @@
+/target/
+/backup/
+/seller/
+/winlibs/
+*.exe
+dwhoaq_config.json
+*.key

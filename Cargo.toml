@@ -1,0 +1,50 @@
+[package]
+name = "dwhoaq"
+version = "2.0.0"
+edition = "2021"
+description = "Dwhoaq — Commercial Windows 10/11 PC & Laptop Performance Optimizer"
+
+[lib]
+name = "dwhoaq_core"
+path = "src/lib.rs"
+
+[[bin]]
+name = "Dwhoaq"
+path = "src/main.rs"
+
+[dependencies]
+eframe = { version = "=0.29.1", default-features = false, features = ["glow", "default_fonts"] }
+parking_lot = "=0.12.3"
+parking_lot_core = "=0.9.10"
+libloading = "=0.8.6"
+webbrowser = "=1.0.2"
+winit = "=0.30.9"
+arboard = "=3.4.1"
+serde = { version = "=1.0.219", features = ["derive"] }
+serde_json = "=1.0.140"
+ed25519-dalek = { version = "=2.1.1", default-features = false, features = ["fast"] }
+sha2 = { version = "=0.10.8" }
+base64 = { version = "=0.22.1" }
+windows-sys = { version = "=0.59.0", features = [
+    "Win32_Foundation",
+    "Win32_Networking_WinHttp",
+    "Win32_Security",
+    "Win32_Security_Cryptography",
+    "Win32_Storage_FileSystem",
+    "Win32_System_Diagnostics_ToolHelp",
+    "Win32_System_IO",
+    "Win32_System_Ioctl",
+    "Win32_System_Power",
+    "Win32_System_ProcessStatus",
+    "Win32_System_Registry",
+    "Win32_System_SystemInformation",
+    "Win32_System_Threading",
+    "Win32_UI_Controls_Dialogs",
+    "Win32_UI_Shell",
+    "Win32_UI_WindowsAndMessaging",
+] }
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+strip = true
